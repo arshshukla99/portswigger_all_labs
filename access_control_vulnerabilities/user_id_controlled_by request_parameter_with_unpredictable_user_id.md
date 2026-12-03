@@ -20,9 +20,15 @@ But then, when I was scrolling the lab's website, I came across a post that is p
 ## Entire Pipeline & Solution
 1. You need to log in using `wiener:peter credentials.
 2. Find the blog post by user `carlos`.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/92169c82-6adf-4f25-a642-082a80b2a468" />
+
 3. Observe that the URL contains the `GUID` of the user who posted that post.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/23924f2d-398a-469c-b064-9e1b64953689" />
+
 4. Copy carlos's `GUID` and paste it into your profile URL after accessing the `my account` page.
 5. You will come across Carlos's account page.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/78d7b1e5-fe0d-47da-bb30-a0528a349c1b" />
+
 6. Copy the `API KEY` listed there and paste it into the `Submit Solution` input box.
 
 ---

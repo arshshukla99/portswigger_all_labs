@@ -47,6 +47,9 @@ There are three main vulnerabilities in this lab:
 ---
 
 ## What Developers can do (Mitigations)
-
+1. Put a proper Authorisation check on every `View transcript` request, like checking whether the user is actually authorised to make that request.
+2. The `download-transcript` type folders should be present in the same working web root directory as the main website.
+3. Do not store any conversation in `.txt` files; instead, store these chats using structured databases associated with additional information with those chats (like, e.g., MySQL, SQLite, MongoDB, etc.). 
+5. Instead of predictable file names, use randomised UUID version 4, which can not be easily predicted.
 
 ---

@@ -1,4 +1,4 @@
-<img width="1366" height="736" alt="Screenshot 2026-12-10 093648" src="https://github.com/user-attachments/assets/b0fe61dd-0288-429d-943e-4277448e276d" /># Multi-step process with no access control on one step
+# Multi-step process with no access control on one step
 
 ## Lab Description
 This lab has `Admin panel` with flawed multi-step process for changing a user's role. We need to log in to the `administrator` account by credentials `administrator:admin` and famalierize ourselves with the multi-step process of upgrading any user's privileges. Our goal is to exploit the flawed access control logic in this multi-step process as `wiener` with the credentials `wiener:peter` and promote ourselves to `administrator privileges`.

@@ -7,7 +7,7 @@ This lab has an `Admin panel` with a flawed multi-step process for changing a us
 
 ## My First Move & What Worked
 
-When I first came across this lab, I thought it would have the same logic as the previous lab in the multi-step process. So, I logged in to `administrator` account with the credentials `adminstrator:admin` and straight gone for `Admin panel` then I set up my `Burp Suite` in the background to capture the HTTP request of my browser and I click `Upgrade User` by selecting `carlos (NORMAL)` option then website asks me `Are you Sure?` and I clicked `Yes`. I then checked the `HTTP history` straight away and reviewed the recent request from the website.
+When I first came across this lab, I thought it would have the same logic as the previous lab in the multi-step process. So, I logged in to the `administrator` account with the credentials `administrator:admin` and went straight to the `Admin panel`. Then I set up my `Burp Suite` in the background to capture the HTTP request from my browser, and I clicked `Upgrade User` by selecting the `carlos (NORMAL)` option. Then the website asks me, `Are you Sure?` and I clicked `Yes`. I then checked the `HTTP history` straight away and reviewed the recent request from the website.
 
 I found that there are three main requests: Two `POST /admin-roles` requests, which pass the parameters for my request, and one `GET /admin` after those to 2 requests to return to the `Admin panel`.
 
@@ -33,7 +33,7 @@ action=upgrade&confirmed=true&username=carlos
 
 ```
 
-So, I sent both requests to `Repeater` and then logged in to the `wiener` account  with `wiener:peter` credentials. I then reviewed my login request in `HTTP history`, captured my session cookie, and swapped it with the administrator session cookie in the requests I sent to repeater and changed the name to `wiener` in both parameters.
+So, I sent both requests to `Repeater` and then logged in to the `wiener` account  with `wiener:peter` credentials. I then reviewed my login request in `HTTP history`, captured my session cookie, and swapped it with the administrator session cookie in the requests I sent to Repeater, and changed the name to `wiener` in both parameters.
 
 In the first request, I was hit by a "`401 Unauthorised`" response:
 
@@ -94,7 +94,7 @@ This tells me that there is only access control implemented in the initial step 
 ## The Vulnerability
 The main vulnerability here is that the developer implemented `Access Control` only for the first `/admin-roles` request when the user clicks the `Upgrade user` or `Downgrade user` button, which redirects to the confirmation page. So, when user click any button, the server checks for the authorisation of current authenticated user and responds accordingly. 
 
-But the Confirmation page after that doesn't have any type of access control implemented because every user making an `Upgrade` request will first go through the whole process step-by-step from start to end, but here he forgets that anyone can jump to the 2nd step directly without making the first request through intercepting proxies like `Burp Suite`. And if the server doesn't check for any authorisation on this step and doesn't check whether the requesting user had gone through the 1st step or not. It will execute the requests and upgrade the user's privileges.
+But the Confirmation page after that doesn't have any type of access control implemented because every user making an `Upgrade` request will first go through the whole process step-by-step from start to end, but here he forgets that anyone can jump to the 2nd step directly without making the first request through intercepting proxies like `Burp Suite`. And if the server doesn't check for any authorisation on this step and doesn't check whether the requesting user has gone through the 1st step or not. It will execute the requests and upgrade the user's privileges.
 
 ---
 

@@ -1,10 +1,12 @@
-# Lab Description
+# User ID controlled by request parameter
+
+## Lab Description
 In this lab, there is a horizontal privilege escalation vulnerability on the user account page; we need to leverage this vulnerability to access Carlos's account page and submit the API key assigned to him.
 
 ---
 
 ## My First Move
-When I first accessed the lab as written in the description, I logged in with the given `wiener:peter` credentials and tried to find the parameter that handles what information should be displayed to the logged-in user. As per name of this lab `user id controlled by request parameter`, I thought I should search for some `id` parameter. And then I saw that the `id` is itself in the URL of the website, written as `<parent-url>/my-account?id=wiener`. After that, I tried changing the `id` parameter from `wiener` to `carlos` and hit enter. That worked, and I got access to the account page of Carlos on my first try. 
+When I first accessed the lab as written in the description, I logged in with the given `wiener:peter` credentials and tried to find the parameter that handles what information should be displayed to the logged-in user. As per the name of this lab, `user id controlled by request parameter`, I thought I should search for some `id` parameter. And then I saw that the `id` is itself in the URL of the website, written as `<parent-url>/my-account?id=wiener`. After that, I tried changing the `id` parameter from `wiener` to `carlos` and hit enter. That worked, and I got access to the account page of Carlos on my first try. 
 
 ---
 
@@ -14,7 +16,7 @@ When I first accessed the lab as written in the description, I logged in with th
 
 <img width="1366" height="736" alt="Screenshot 2026-11-29 112916" src="https://github.com/user-attachments/assets/4d4b7994-4039-428f-afcc-88c4338c1bf9" />
 
-3. Try changing that parameter to `?id=carlos` and hit enter.
+3. Try changing that parameter to `?id=carlos` and hit Enter.
 
 <img width="1366" height="736" alt="Screenshot 2026-11-29 112932" src="https://github.com/user-attachments/assets/11bf148f-93d4-4b48-9500-0d68b98c7cfe" />
 

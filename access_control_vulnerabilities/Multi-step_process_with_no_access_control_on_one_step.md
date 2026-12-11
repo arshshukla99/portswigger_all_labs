@@ -11,7 +11,7 @@ When I first came across this lab, I thought it would have the same logic as the
 
 I found that there are three main requests: Two `POST /admin-roles` requests, which pass the parameters for my request, and one `GET /admin` after those to 2 requests to return to the `Admin panel`.
 
-I decided to review both `/admin-roles` requests, in which I found one has the `username=carlos&action=upgrade` parameter:
+I decided to review both `/admin-roles` requests, in which I found that one has the `username=carlos&action=upgrade` parameter:
 
 ```
 POST /admin-roles HTTP/2
@@ -55,17 +55,17 @@ X-Frame-Options: SAMEORIGIN
 Content-Length: 0
 
 ```
-This tells me that there is only access control implemented in the initial step of the the process of upgrading user privileges. the developer here thought that no one could reach the confirmation page without encountering the previous access control check.
+This tells me that there is only access control implemented in the initial step of the process of upgrading user privileges. The developer here thought that no one could reach the confirmation page without encountering the previous access control check.
 
 ---
 
 ## The Entire Pipeline & Solution
 
-1. log in to the `administrator` account with the credentials `administrator:admin`.
+1. Log in to the `administrator` account with the credentials `administrator:admin`.
 <img width="1366" height="736" alt="Screenshot 2026-12-10 093239" src="https://github.com/user-attachments/assets/1a5d972a-b8d2-4f5a-a6ad-cef41677facb" />
 
 2. Open `Burp Suite` and set it up to capture the requests your current browser is making.
-3. Come back to the lab and click `Admin panel`, then select `carlos (NORMAL)` and click `Upgrade user` button.
+3. Come back to the lab and click `Admin panel`, then select `carlos (NORMAL)` and click the `Upgrade user` button.
 <img width="1366" height="736" alt="Screenshot 2026-12-10 093312" src="https://github.com/user-attachments/assets/58bef71c-a1ca-4688-a4ce-6f0fbf3add95" />
 
 4. You will come across a confirmation page with the message  `Are you Sure?`. Click on `Yes`.
@@ -92,13 +92,13 @@ This tells me that there is only access control implemented in the initial step 
 ---
 
 ## The Vulnerability
-The main vulnerability here is that the developer implemented `Access Control` only for the first `/admin-roles` request when the user clicks the `Upgrade user` or `Downgrade user` button, which redirects to the confirmation page. So, when user click any button, the server checks for the authorisation of current authenticated user and response accordingly. 
+The main vulnerability here is that the developer implemented `Access Control` only for the first `/admin-roles` request when the user clicks the `Upgrade user` or `Downgrade user` button, which redirects to the confirmation page. So, when user click any button, the server checks for the authorisation of current authenticated user and responds accordingly. 
 
 But the Confirmation page after that doesn't have any type of access control implemented because every user making an `Upgrade` request will first go through the whole process step-by-step from start to end, but here he forgets that anyone can jump to the 2nd step directly without making the first request through intercepting proxies like `Burp Suite`. And if the server doesn't check for any authorisation on this step and doesn't check whether the requesting user had gone through the 1st step or not. It will execute the requests and upgrade the user's privileges.
 
 ---
 
-## What Defenders Should Have
+## What Defenders Should Have(Mitigations)
 1. Implement `Access Control middleware` across all endpoints (both read and write) and steps of a sensitive request.
 2. Verify both the user's `administrator` role and that the pending actions exist in their active session state before committing the change to the database.
 3. When the previous step is initiated by authorized admin, generate cryptographically a single use random state CSRF token stored on the admin's server-side session.

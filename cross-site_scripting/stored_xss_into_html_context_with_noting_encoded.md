@@ -27,6 +27,7 @@ Before getting my hands on this lab, I learned what `Stored XSS` means and where
 <img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/e0c93621-93fd-4424-a57c-a29aa1cc7a71" />
 
 You will see a pop-up on the screen because the browser displays a simple dialog box with a message and an `OK` button. This tells you your payload actually worked.
+
 <img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/2312bf62-c9a0-4c10-b1ad-6b0e26cd7207" />
 
 ---

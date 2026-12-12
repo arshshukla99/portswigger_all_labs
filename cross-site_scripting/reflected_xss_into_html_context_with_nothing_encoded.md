@@ -60,7 +60,7 @@ In the search bar, type:
 <details open ontoggle=alert()>
 ```
 
-### 6. Interactive Click/Hover Tags <a>&<b>
+### 6. Interactive Click/Hover Tags `<a>`&`<b>`
 In the search bar, type:
 ```
 <a href="javascript:alert()">Anything here</a>

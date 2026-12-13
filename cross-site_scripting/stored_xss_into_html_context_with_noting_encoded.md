@@ -1,4 +1,6 @@
-# Lab Description
+# Stored XSS into html context with nothing encoded
+
+## Lab Description
 This lab contains a cross-site scripting vulnerability in the comment functionality. To solve this lab, we need to submit a payload in the comment section and trigger the `alert()` function.
 
 ---

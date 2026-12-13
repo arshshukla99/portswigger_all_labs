@@ -1,4 +1,6 @@
-# Lab Description
+# Reflected XSS into context with nothing encoded
+
+## Lab Description
 This lab contains a cross-site scripting vulnerability in the search functionality without encoding anything. Our goal for this lab is to submit a reflected XSS payload that triggers the `alert()` function.
 
 ---

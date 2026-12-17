@@ -6,7 +6,7 @@ This lab contains the DOM-based cross-site scripting vulnerability on the submit
 ---
 
 ## My Approach
-
+Before solving this lab, I first revised what jQuery is, then I tried solving this lab. When I came across this lab, I first opened the `DevTools` and reviewed the HTML content of the `Submit Feedback` page.
 
 ---
 

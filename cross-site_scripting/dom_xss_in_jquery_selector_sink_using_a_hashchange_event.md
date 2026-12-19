@@ -18,7 +18,7 @@ Here, whenever the website encounters a `hashchange` event, it will execute this
 
 Now, here I have noticed that it passes the inputted string to `decodeURIComponent` and embeds it directly without any kind of sanitization. Also, it can be a possibility that the jQuery here is also an older version which has the vulnerability that creates an `HTML tag` if an unsanitized input is directly passed to it.
 
-To check this, I have tried inputting `<img src=1 onerror=print()>` in the URL, and it immediately triggers the `print()` function. This confirms to me that there is a vulnerable version of jQuery in this lab. But the lab doesn't get solved by this because we need to deliver this exploit URL to the victim through the exploit server.
+To check this, I have tried inputting `#<img src=1 onerror=print()>` in the URL, and it immediately triggers the `print()` function. This confirms to me that there is a vulnerable version of jQuery in this lab. But the lab doesn't get solved by this because we need to deliver this exploit URL to the victim through the exploit server.
 
 So, I opened the exploit server and, in the `Body` section, because `hashchange` only triggers when there is a change in the URL, I have used `<iframe>` here to make the exploit URL. If I deliver the URL directly, nothing will happen when the victim clicks on it, so I need to use an `<iframe>` to change the URL when the page fully loads.
 

@@ -39,8 +39,6 @@ When I see this script, I get to know that it accepts a user-supplied query in t
 
 ## Entire Pipeline & Solution
 1. Open the lab's website by clicking the `ACCESS THE LAB` button.
-<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/29844e2c-1d8a-49be-8915-22fb91f87ab0" />
-
 2. Click `View details` on any of the listed products.
 <img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/857eb041-fd97-4a25-a1f5-5deff7ab0945" />
 

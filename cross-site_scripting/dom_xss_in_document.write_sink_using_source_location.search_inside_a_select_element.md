@@ -39,16 +39,24 @@ When I see this script, I get to know that it accepts a user-supplied query in t
 
 ## Entire Pipeline & Solution
 1. Open the lab's website by clicking the `ACCESS THE LAB` button.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/29844e2c-1d8a-49be-8915-22fb91f87ab0" />
 
 2. Click `View details` on any of the listed products.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/857eb041-fd97-4a25-a1f5-5deff7ab0945" />
+
 3. In the URL bar, type:
 ```
 &storeId="></select><img src=1 onerror=alert(1)>
 ```
-[NOTE: I have used `"></select>` inside the payload because it is good practice, and also in many HTML contexts the `<img>` tag is NOT allowed inside the select tag, so we need to get out of any attribute and select tag first, then execute the payload. It is given in the official lab solution. But you can also use `&storeId="></select><script>alert(1)</script>`.
+[NOTE: I have used `"></select>` inside the payload because it is good practice, and also in many HTML contexts the `<img>` tag is NOT allowed inside the select tag, so we need to get out of any attribute and select tag first, then execute the payload. It is given in the official lab solution. But you can also use `&storeId="></select><script>alert(1)</script>`.]
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/7f49ea38-d754-4222-a0e9-eef5d0cdea8b" />
 
 4. You will see the browser's simple message dialog box with the message `1` and an `OK` button.
-5. Your lab will be marked completed.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/48efaead-944d-4801-8d30-16745ceccb87" />
+
+5. Your lab will be marked complete.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/6e86a8f1-0fe5-44ee-8e65-8c97bcd7c924" />
+
 ---
 
 ## The Vulnerability

@@ -54,22 +54,43 @@ After running this payload, the browser will return `$on.constructor` -> `Functi
 
 ## Entire Pipeline & Solution
 1. Access the lab using the `ACCESS THE LAB` button.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/3e7e453f-7cc7-4726-9dd2-8205c3c6caef" />
+
 2. In the search bar, type:
 
 ```
 {{$on.constructor('alert(1)')()}}
 ```
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/704ec432-6ab9-4bbd-a4fc-5465bac9c1bf" />
+
+
 3. You will see the browser's simple message dialog box with an `OK` button.
+
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/25116f75-b8de-47d5-886b-b1ea26f2a918" />
+
+
 4. Your lab will be marked complete.
+
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/494c9964-ad73-4b64-a3fe-353d464e24f7" />
+
 
 ---
 
 ## The Vulnerability
+The main vulnerability here is that our input is directly reflected inside the HTML element governed by the `ng-app` directive; because of this, it evaluates/executes any expression written inside double curly braces `{{}}`. 
 
+Here, the `ng-app` directive has access only to the `$scope` object; it doesn't have access to the global `window` object. So in this lab, `.constructor` climbs out of the `$scope` and gives you the global `Function()` constructor, and because `alert(1)` runs only inside the global scope, which means it can finally see and execute `window.alert(1)` function.
 
 ---
 
 ## What Defenders Can Do
-
-
+1. The best fix for this kind of vulnerability is to keep the untrusted input outside the `ng-app` directive.
+2. You can also add a built-in `ng-non-bindable` directive to the container holding that data to treat user input strictly as plain text like this:
+```
+<div ng-non-bindable>
+  Search Results for : {{ user_input }}
+</div>
+```
+3. You can also encode/escape dangerous characters `{}`, which prevents AngularJS from recognizing and executing any expression.
+4. Implement the `Content-Security-Policy` header inside the HTML response of the website and avoid using `unsafe-eval` or `unsafe-inline` in `script-src`.
 ---
